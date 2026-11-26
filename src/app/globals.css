@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #f7f5ef;
+  --foreground: #344b5d;
+  --card: #ffffff;
+  --card-foreground: #344b5d;
+  --popover: #ffffff;
+  --popover-foreground: #344b5d;
+  --primary: #344b5d;
+  --primary-foreground: #f7f5ef;
+  --secondary: #e9f0ea;
+  --secondary-foreground: #344b5d;
+  --muted: #edf1f1;
+  --muted-foreground: #607180;
+  --accent: #dce8e2;
+  --accent-foreground: #344b5d;
+  --destructive: #a84840;
+  --destructive-foreground: #fffaf5;
+  --border: #d8e0de;
+  --input: #c8d4d2;
+  --ring: #7898a4;
+  --gold: #b49b70;
+  --sky: #e8eff7;
+  --mint: #dce8e2;
+  --champagne: #d8cbb4;
+  --success: #6d947f;
+  --warning: #b49b70;
+  --error: #a84840;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-sky: var(--sky);
+  --color-mint: var(--mint);
+  --color-champagne: var(--champagne);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-cormorant);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+}
+
+* {
+  @apply border-border outline-ring/50;
+}
+
+::selection {
+  background: var(--champagne);
+  color: var(--foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
