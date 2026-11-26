@@ -7,8 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { CheckCircle2, Send, AlertCircle } from "lucide-react";
-import { supabase } from "@/lib/supabase";
+import { AlertCircle, CheckCircle2, Send } from "lucide-react";
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
@@ -48,10 +47,12 @@ export function ContactSection() {
 
     setState("submitting");
     try {
-      const { error: insertError } = await supabase
-        .from("contact_submissions")
-        .insert({ name, email, message });
-      if (insertError) throw insertError;
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
+      });
+      if (!res.ok) throw new Error("Failed");
       setState("success");
       form.reset();
     } catch {
@@ -64,105 +65,120 @@ export function ContactSection() {
       id="contact"
       eyebrow="Contact"
       title="Start a Conversation"
-      description="Questions, ideas or collaboration — the door is open."
+      description="Questions, advisory inquiries, or collaboration — send a note directly."
     >
       <Reveal>
-        <div className="mx-auto max-w-xl rounded-xl border border-border bg-card p-8">
-          {state === "success" ? (
-            <div className="flex flex-col items-center gap-4 py-8 text-center">
-              <CheckCircle2 className="size-10 text-primary" />
-              <p className="font-display text-2xl text-foreground">
-                Message received.
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="flex flex-col justify-between rounded-xl border border-border bg-card p-6 sm:p-7 lg:col-span-5">
+            <div className="space-y-3">
+              <h3 className="font-display text-2xl font-semibold text-foreground">
+                Direct Advisory &amp; Collaboration
+              </h3>
+              <p className="text-base leading-[1.68] text-muted-foreground">
+                Use this form for partnerships, consulting inquiries, mentorship, or
+                ecosystem questions. Messages are stored reliably in PostgreSQL.
               </p>
-              <p className="text-sm text-muted-foreground">
-                Thank you for reaching out. Your message has been noted and a
-                reply will follow.
-              </p>
-              <Button
-                variant="outline"
-                onClick={() => setState("idle")}
-                className="mt-2"
-              >
-                Send another message
-              </Button>
             </div>
-          ) : state === "error" ? (
-            <div className="flex flex-col items-center gap-4 py-8 text-center">
-              <AlertCircle className="size-10 text-destructive" />
-              <p className="font-display text-2xl text-foreground">
-                Something went wrong.
+            <div className="mt-6 space-y-2 border-t border-border pt-4 text-sm text-muted-foreground">
+              <p>
+                <span className="font-semibold text-foreground">Bug Reports &amp; Ideas:</span>{" "}
+                For feature requests or defect reports, use the Feedback Studio above so
+                an engineering ticket is automatically tracked.
               </p>
-              <p className="text-sm text-muted-foreground">
-                Your message could not be sent right now. Please try again in a
-                moment.
-              </p>
-              <Button
-                variant="outline"
-                onClick={() => setState("idle")}
-                className="mt-2"
-              >
-                Try again
-              </Button>
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} noValidate className="space-y-5">
-              <div className="space-y-2">
-                <Label htmlFor="contact-name">Name</Label>
-                <Input
-                  id="contact-name"
-                  name="name"
-                  placeholder="Your name"
-                  aria-invalid={Boolean(errors.name)}
-                  aria-describedby={errors.name ? "contact-name-error" : undefined}
-                />
-                {errors.name ? (
-                  <p id="contact-name-error" className="text-xs text-destructive">
-                    {errors.name}
-                  </p>
-                ) : null}
+          </div>
+
+          <div className="rounded-xl border border-border bg-card p-6 sm:p-7 lg:col-span-7">
+            {state === "success" ? (
+              <div className="flex flex-col items-center gap-4 py-8 text-center">
+                <CheckCircle2 className="size-10 text-gold" />
+                <p className="mx-auto font-display text-2xl font-semibold text-foreground">
+                  Message received.
+                </p>
+                <p className="mx-auto text-base text-muted-foreground">
+                  Thank you for reaching out. Your inquiry has been stored cleanly
+                  and a reply will follow.
+                </p>
+                <Button
+                  variant="outline"
+                  onClick={() => setState("idle")}
+                  className="mt-2"
+                >
+                  Send another message
+                </Button>
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="contact-email">Email</Label>
-                <Input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  placeholder="you@example.com"
-                  aria-invalid={Boolean(errors.email)}
-                  aria-describedby={errors.email ? "contact-email-error" : undefined}
-                />
-                {errors.email ? (
-                  <p id="contact-email-error" className="text-xs text-destructive">
-                    {errors.email}
-                  </p>
-                ) : null}
+            ) : state === "error" ? (
+              <div className="flex flex-col items-center gap-4 py-8 text-center">
+                <AlertCircle className="size-10 text-destructive" />
+                <p className="mx-auto font-display text-2xl font-semibold text-foreground">
+                  Something went wrong.
+                </p>
+                <p className="mx-auto text-base text-muted-foreground">
+                  Your message could not be sent right now. Please try again in a
+                  moment.
+                </p>
+                <Button
+                  variant="outline"
+                  onClick={() => setState("idle")}
+                  className="mt-2"
+                >
+                  Try again
+                </Button>
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="contact-message">Message</Label>
-                <Textarea
-                  id="contact-message"
-                  name="message"
-                  placeholder="What would you like to explore together?"
-                  aria-invalid={Boolean(errors.message)}
-                  aria-describedby={errors.message ? "contact-message-error" : undefined}
-                />
-                {errors.message ? (
-                  <p id="contact-message-error" className="text-xs text-destructive">
-                    {errors.message}
-                  </p>
-                ) : null}
-              </div>
-              <Button
-                type="submit"
-                size="lg"
-                disabled={state === "submitting"}
-                className="w-full tracking-wide"
-              >
-                <Send className="size-4" />
-                {state === "submitting" ? "Sending…" : "Send Message"}
-              </Button>
-            </form>
-          )}
+            ) : (
+              <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="contact-name">Name</Label>
+                    <Input
+                      id="contact-name"
+                      name="name"
+                      placeholder="Your name"
+                      aria-invalid={Boolean(errors.name)}
+                    />
+                    {errors.name ? (
+                      <p className="text-xs text-destructive">{errors.name}</p>
+                    ) : null}
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="contact-email">Email</Label>
+                    <Input
+                      id="contact-email"
+                      name="email"
+                      type="email"
+                      placeholder="you@example.com"
+                      aria-invalid={Boolean(errors.email)}
+                    />
+                    {errors.email ? (
+                      <p className="text-xs text-destructive">{errors.email}</p>
+                    ) : null}
+                  </div>
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="contact-message">Message</Label>
+                  <Textarea
+                    id="contact-message"
+                    name="message"
+                    rows={3}
+                    placeholder="What would you like to explore together?"
+                    aria-invalid={Boolean(errors.message)}
+                  />
+                  {errors.message ? (
+                    <p className="text-xs text-destructive">{errors.message}</p>
+                  ) : null}
+                </div>
+                <Button
+                  type="submit"
+                  size="lg"
+                  disabled={state === "submitting"}
+                  className="w-full sm:w-auto"
+                >
+                  <Send className="size-4" />
+                  {state === "submitting" ? "Sending..." : "Send Message"}
+                </Button>
+              </form>
+            )}
+          </div>
         </div>
       </Reveal>
     </Section>

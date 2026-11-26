@@ -18,23 +18,23 @@ export function Section({
   className,
 }: SectionProps) {
   return (
-    <section id={id} className={cn("scroll-mt-20 py-24 sm:py-32", className)}>
+    <section id={id} className={cn("scroll-mt-20 py-12 sm:py-16", className)}>
       <div className="mx-auto max-w-6xl px-6">
-        <div className="mx-auto mb-14 max-w-2xl text-center">
+        <div className="mx-auto mb-9 max-w-2xl text-center">
           {eyebrow ? (
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.28em] text-gold">
+            <p className="mx-auto mb-2 text-xs font-semibold tracking-wider uppercase text-gold-readable">
               {eyebrow}
             </p>
           ) : null}
-          <h2 className="font-display text-4xl font-semibold tracking-wide text-foreground sm:text-5xl">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-foreground [text-wrap:balance] sm:text-4xl">
             {title}
           </h2>
           {description ? (
-            <p className="mt-5 leading-relaxed text-muted-foreground">
+            <p className="mx-auto mt-3 text-base leading-[1.68] text-muted-foreground">
               {description}
             </p>
           ) : null}
-          <div className="mx-auto mt-8 h-px w-16 bg-gradient-to-r from-transparent via-champagne to-transparent" />
+          <div className="mx-auto mt-5 h-px w-14 bg-gradient-to-r from-transparent via-champagne to-transparent" />
         </div>
         {children}
       </div>

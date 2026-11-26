@@ -1,17 +1,14 @@
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
 import { Hero } from "@/components/sections/hero";
-import { WelcomeSection } from "@/components/sections/welcome-section";
-import { AboutSection } from "@/components/sections/about-section";
-import { PortfolioSection } from "@/components/sections/portfolio-section";
-import { ServicesSection } from "@/components/sections/services-section";
-import { AcademySection } from "@/components/sections/academy-section";
-import { MarketSection } from "@/components/sections/market-section";
-import { CommunitySection } from "@/components/sections/community-section";
-import { IntelligenceSection } from "@/components/sections/intelligence-section";
-import { JournalSection } from "@/components/sections/journal-section";
-import { MediaSection } from "@/components/sections/media-section";
+import { EcosystemStudio } from "@/components/sections/ecosystem-studio";
+import { LearningHub } from "@/components/sections/learning-hub";
+import { FeedbackSection } from "@/components/sections/feedback-section";
 import { ContactSection } from "@/components/sections/contact-section";
+import { BrandExplorerModal } from "@/components/modals/brand-explorer-modal";
+import { ProfileDrawer } from "@/components/modals/profile-drawer";
+import { UpdatesDrawer } from "@/components/modals/updates-drawer";
+import { CompanionSystem } from "@/components/companion/companion-system";
 
 export default function Home() {
   return (
@@ -19,19 +16,16 @@ export default function Home() {
       <Header />
       <main className="flex flex-1 flex-col">
         <Hero />
-        <WelcomeSection />
-        <AboutSection />
-        <PortfolioSection />
-        <ServicesSection />
-        <AcademySection />
-        <MarketSection />
-        <CommunitySection />
-        <IntelligenceSection />
-        <JournalSection />
-        <MediaSection />
+        <EcosystemStudio />
+        <LearningHub />
+        <FeedbackSection />
         <ContactSection />
       </main>
       <Footer />
+      <BrandExplorerModal />
+      <ProfileDrawer />
+      <UpdatesDrawer />
+      <CompanionSystem />
     </div>
   );
 }

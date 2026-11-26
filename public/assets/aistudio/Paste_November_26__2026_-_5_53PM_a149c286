@@ -1,0 +1,944 @@
+# ZENITH — PHASE 1, 2 & 3 ADDITIONAL MASTER REQUIREMENTS
+## Persistent User Data, Returning Authentication, Feedback Intelligence, Developer Operations and Notifications
+
+These requirements are an official extension to the ZENITH development specification.
+
+Apply them throughout:
+
+- Phase 1: Architecture, research and planning
+- Phase 2: Implementation and integration
+- Phase 3: Testing, security and optimization
+
+Do not treat these features as isolated components. They must be integrated into the existing ZENITH architecture using Clerk, Supabase, PostgreSQL, Next.js, TypeScript and the approved technology stack.
+
+---
+
+# 1. LONG-TERM DATABASE STORAGE AND CONTINUOUS DEVELOPMENT CONTEXT
+
+ZENITH must maintain a well-organized, reliable and secure database that supports the website's future development and operational improvement.
+
+The database must preserve relevant information across sessions, allowing the platform to recognize returning users, maintain preferences, track feedback, monitor issues, manage notifications and support future feature development.
+
+## 1.1 Persistent application data
+
+Design a structured database architecture for storing:
+
+- User profiles
+- Account preferences
+- Authentication provider preferences
+- Linked authentication identities
+- User notification preferences
+- Feedback submissions
+- Feedback categories
+- Developer responses
+- Issue and error records
+- Issue-resolution history
+- Application events
+- User activity records, where appropriate
+- Website announcements
+- Release information
+- Notification delivery records
+- Administrative audit records
+- Feature usage statistics
+
+Every database entity must have a clear purpose, defined relationships, appropriate constraints and an ownership model.
+
+Do not create one excessively large table containing unrelated information.
+
+Use normalized relational structures where appropriate, with carefully justified denormalization for performance.
+
+## 1.2 Data ownership and separation
+
+Establish a clear separation between identity data and application data.
+
+Clerk should remain responsible for:
+
+- Authentication
+- Identity verification
+- Authentication sessions
+- Password or passwordless authentication, where enabled
+- OAuth identity connections
+- Account security
+
+Supabase and PostgreSQL should manage the ZENITH application data, including:
+
+- User profile information required by the application
+- User preferences
+- Feedback
+- Issue tracking
+- Notifications
+- Analytics
+- Developer and owner reporting
+
+Do not duplicate authentication secrets or unnecessarily reproduce Clerk's identity-management functionality in PostgreSQL.
+
+## 1.3 Future-development support
+
+ZENITH should be designed so that future features can reuse existing user preferences, feedback records, issue reports and application configuration.
+
+For example:
+
+- Future dashboards should use existing profile and preference data.
+- Future AI recommendations should use only approved and relevant data.
+- Future feedback analysis should reuse the existing feedback structure.
+- Future notifications should use the established preference system.
+- Future development should be able to identify recurring issues and improvement opportunities.
+
+Do not use arbitrary personal data for future development.
+
+Use data minimization, appropriate access controls, retention policies and consent where required.
+
+---
+
+# 2. RETURNING USER EXPERIENCE AND PREVIOUS AUTHENTICATION METHOD
+
+ZENITH must provide a convenient authentication experience for returning users.
+
+The system should remember the user's previously successful authentication method and recommend it during future sign-in attempts.
+
+## 2.1 Remember previous authentication methods
+
+After a successful authentication, record the relevant authentication method in a structured application record.
+
+Possible methods include:
+
+- Google
+- Apple
+- X
+- GitHub
+- LinkedIn
+- Email
+- Mobile number
+
+Store appropriate metadata such as:
+
+- User ID
+- Authentication provider
+- Last successfully used authentication method
+- Last successful sign-in timestamp
+- Linked provider status
+- User-selected preferred sign-in method
+
+Do not store:
+
+- Passwords
+- OTP codes
+- OAuth access tokens
+- OAuth refresh tokens
+- Private authentication credentials
+
+Use Clerk's identity and provider-linking capabilities as the source of truth for linked authentication identities.
+
+## 2.2 Recommend the previous method
+
+When a returning user visits the ZENITH sign-in page, provide a convenient recommendation for the previously used authentication method.
+
+For example:
+
+If the user previously authenticated using Google, the sign-in interface may display:
+
+**Welcome back. Continue with Google.**
+
+If the user previously authenticated using GitHub, the interface may recommend:
+
+**Continue with GitHub.**
+
+If the user previously authenticated using email, the interface may offer the email verification flow.
+
+If the user previously authenticated using a mobile number, the interface may offer the phone verification flow.
+
+The recommendation must be based on reliable account information and must not expose private account details to unauthorized visitors.
+
+## 2.3 Alternative authentication methods
+
+The user must always retain the ability to select another supported authentication method.
+
+For example:
+
+- A previous Google user may choose GitHub.
+- A previous GitHub user may choose Apple.
+- A previous email user may choose mobile authentication.
+- A previous mobile user may choose LinkedIn.
+
+The interface must not force the previous method.
+
+If the user chooses a different provider, complete the authentication flow securely and handle account linking according to the approved Clerk architecture.
+
+## 2.4 Returning-user convenience
+
+The returning-user experience should minimize unnecessary steps without compromising security.
+
+Where appropriate, use:
+
+- Remembered sign-in preferences
+- Provider recommendations
+- Secure session persistence
+- Clear account recovery
+- Convenient verification flows
+- Consistent authentication UI
+
+Do not automatically authenticate a user merely because their email address or previous provider is remembered.
+
+The user must still complete the required authentication and verification process.
+
+## 2.5 Account recognition and privacy
+
+Prevent account enumeration and identity disclosure.
+
+Do not reveal whether an account exists merely because someone enters an email address or phone number.
+
+Use appropriate provider-supported account discovery and authentication flows.
+
+The application should not expose:
+
+- A user's linked providers to strangers
+- A user's authentication history
+- Private email addresses
+- Phone numbers
+- Account security details
+
+---
+
+# 3. USER FEEDBACK SYSTEM
+
+ZENITH must include a professional feedback system that allows users to report their experience and help improve the platform.
+
+A feedback form should be accessible through an appropriate website section, footer, support area or user dashboard.
+
+## 3.1 Feedback form requirements
+
+The feedback interface should allow users to submit:
+
+- Positive feedback
+- Negative feedback
+- Suggestions
+- Feature requests
+- Bug reports
+- General comments
+
+The interface should be simple, clear, responsive and accessible.
+
+Include appropriate fields such as:
+
+- Feedback category
+- Feedback title
+- Feedback description
+- Optional related page or feature
+- Optional screenshot or attachment, subject to secure file handling
+- Optional rating
+- Submission timestamp
+
+Do not force users to provide unnecessary personal information.
+
+For authenticated users, associate feedback with their internal user ID.
+
+For anonymous feedback, use a carefully designed anonymous-submission policy and avoid collecting unnecessary identifiers.
+
+## 3.2 Positive and negative feedback classification
+
+The feedback system must maintain two primary sentiment categories:
+
+### Positive Feedback
+
+Store positive feedback in the positive-feedback category.
+
+Examples include:
+
+- Appreciation
+- Compliments
+- Positive user experiences
+- Satisfaction with a feature
+- Praise for design or usability
+- Positive suggestions
+
+### Negative Feedback
+
+Store negative feedback in the negative-feedback category.
+
+Examples include:
+
+- Complaints
+- Frustrating experiences
+- Broken features
+- Performance problems
+- Authentication difficulties
+- Design problems
+- Errors
+- Unmet expectations
+
+The database should maintain clear and consistent categorization.
+
+A suitable structure may include:
+
+- Feedback record
+- Feedback sentiment
+- Feedback topic
+- Feedback status
+- Feedback priority
+- Related feature
+- Related issue
+- Developer response
+- Resolution status
+
+Do not rely exclusively on AI to determine sentiment.
+
+Allow users to select their feedback type where practical.
+
+AI may assist with classification, but automated classification must not silently overwrite the user's original selection.
+
+Include neutral, mixed or uncategorized feedback handling so that ambiguous submissions are not incorrectly forced into positive or negative categories.
+
+## 3.3 Feedback storage and organization
+
+Store feedback in a structured and searchable database.
+
+The system should support:
+
+- Search
+- Filtering
+- Sorting
+- Sentiment classification
+- Feature-based categorization
+- Date-based filtering
+- User-based filtering
+- Status tracking
+- Priority tracking
+- Developer assignment
+- Response history
+- Resolution history
+
+Each feedback record should have a stable identifier.
+
+Maintain timestamps for:
+
+- Submission
+- Initial review
+- Developer response
+- Status changes
+- Resolution
+
+Preserve the original feedback content.
+
+Do not delete or overwrite the original user submission when a developer responds or changes its status.
+
+---
+
+# 4. OWNER AND DEVELOPER ADMINISTRATION DASHBOARD
+
+ZENITH must include a dedicated administrative dashboard for the owner and authorized developers.
+
+This dashboard is a private operational interface.
+
+It must not be visible to ordinary users.
+
+## 4.1 Access restrictions
+
+Only authorized owner and developer roles may access the administrative dashboard.
+
+Implement:
+
+- Server-side role verification
+- Protected administrative routes
+- Database-level access controls
+- Appropriate Supabase Row Level Security policies
+- Secure administrative sessions
+- Audit logging
+- Least-privilege permissions
+
+Do not rely only on hiding dashboard links in the frontend.
+
+Unauthorized users must not be able to access administrative data by directly calling APIs or database queries.
+
+## 4.2 Dashboard overview
+
+The owner and developers should have a comprehensive overview of website operations.
+
+Include relevant metrics such as:
+
+- Total registered users
+- Verified users
+- Active users
+- New registrations
+- Successful sign-ins
+- Failed authentication attempts
+- Authentication provider distribution
+- Positive feedback count
+- Negative feedback count
+- Open issues
+- Resolved issues
+- Critical errors
+- Average issue-resolution time
+- Recent developer responses
+- Notification delivery status
+- Feature usage
+- Application health indicators
+
+Metrics must be based on real application data.
+
+Do not display fabricated statistics.
+
+## 4.3 Interactive dashboard
+
+The administrative dashboard should be interactive and professionally designed.
+
+Provide:
+
+- Date-range filters
+- Search
+- Sorting
+- Pagination
+- Sentiment filters
+- Issue severity filters
+- Developer assignment filters
+- Status filters
+- Feature filters
+- User filters, subject to privacy and permissions
+- Drill-down into individual records
+- Charts and trend visualizations
+- Export capabilities where appropriate
+
+Use clear information hierarchy and avoid overcrowding.
+
+The dashboard should provide both a high-level summary and detailed investigation tools.
+
+## 4.4 Feedback management dashboard
+
+Create a dedicated feedback-management section.
+
+Separate feedback into:
+
+- Positive feedback
+- Negative feedback
+- Suggestions
+- Feature requests
+- Bug reports
+- Other feedback
+
+Allow authorized developers to:
+
+- Open feedback records
+- Read the original submission
+- View relevant associated issue information
+- Assign feedback to a developer
+- Set priority
+- Add internal notes
+- Respond to the user
+- Change status
+- Mark feedback as resolved
+- Track resolution history
+
+The dashboard should preserve a complete history of meaningful changes.
+
+## 4.5 Developer response management
+
+Developers should be able to respond to user feedback through the administrative interface.
+
+Store responses in a structured format.
+
+Each response should include:
+
+- Response ID
+- Feedback ID
+- Authorized developer ID
+- Response content
+- Response timestamp
+- Response visibility
+- Status
+
+Distinguish between:
+
+- Public response visible to the user
+- Private internal note visible only to authorized staff
+
+Never expose internal developer notes to ordinary users.
+
+Where appropriate, notify the user when a public response has been added.
+
+---
+
+# 5. ERROR TRACKING AND ISSUE MANAGEMENT
+
+ZENITH must include a structured system for tracking application errors and user-reported issues.
+
+The goal is to help the owner and developers identify recurring problems, understand their impact and resolve them efficiently.
+
+## 5.1 Error records
+
+Store relevant error information such as:
+
+- Error ID
+- Error category
+- Error severity
+- Error message
+- Error code
+- Affected feature
+- Affected application version
+- Timestamp
+- Environment
+- Related feedback ID
+- Related issue ID
+- Resolution status
+
+Where appropriate, include:
+
+- Browser or device category
+- Route or page
+- Request correlation ID
+- Sanitized stack trace
+- Reproduction information
+
+Do not store passwords, OTPs, API keys, session tokens or unnecessary sensitive information in error records.
+
+## 5.2 Error categories
+
+Organize errors into clear categories, including:
+
+- Authentication errors
+- Authorization errors
+- Frontend errors
+- Backend errors
+- API errors
+- Database errors
+- AI integration errors
+- Payment errors, if applicable
+- Maps and location errors
+- Notification errors
+- Performance-related problems
+- User-reported bugs
+
+## 5.3 Issue lifecycle
+
+Implement a structured issue lifecycle.
+
+Possible statuses:
+
+- New
+- Reported
+- Under Review
+- Assigned
+- In Progress
+- Awaiting User
+- Resolved
+- Closed
+- Reopened
+
+Support severity levels:
+
+- Critical
+- High
+- Medium
+- Low
+- Informational
+
+Allow developers to:
+
+- Assign issues
+- Add internal notes
+- Record investigation findings
+- Link related feedback
+- Link related errors
+- Record fixes
+- Track resolution
+- Reopen issues when necessary
+
+Maintain an issue history rather than overwriting previous status information.
+
+## 5.4 User and developer issue history
+
+Where appropriate, allow authorized developers to investigate an issue using:
+
+- The original user feedback
+- Related application errors
+- Relevant timestamps
+- The affected feature
+- Sanitized diagnostic information
+- Developer investigation notes
+- Responses sent to the user
+- Resolution history
+
+The purpose is to provide a complete operational picture without unnecessarily exposing private user information.
+
+---
+
+# 6. REAL-TIME DATA UPDATES
+
+The owner and developer dashboard should reflect new operational data with minimal delay.
+
+Implement real-time updates for relevant records such as:
+
+- New feedback submissions
+- Feedback status changes
+- Developer responses
+- New issues
+- Issue assignments
+- Issue resolution
+- New announcements
+- Notification delivery status
+- Important application health events
+
+Use Supabase Realtime or another approved mechanism where appropriate.
+
+## 6.1 Real-time behavior
+
+When a user submits feedback:
+
+1. Save the feedback securely.
+2. Confirm successful submission.
+3. Update the administrative feedback dashboard.
+4. Refresh relevant metrics.
+5. Notify authorized developers according to the configured notification rules.
+
+When a developer responds:
+
+1. Save the response.
+2. Update the feedback record or response relationship.
+3. Update the administrative dashboard.
+4. Notify the user if the response is public and notification preferences allow it.
+
+When an issue is resolved:
+
+1. Record the resolution.
+2. Update the issue status.
+3. Preserve the history.
+4. Refresh relevant operational metrics.
+
+Do not require the administrator to reload the entire website for every update.
+
+## 6.2 Performance requirements
+
+Real-time features must be implemented efficiently.
+
+Avoid:
+
+- Excessive subscriptions
+- Unbounded database queries
+- Large payloads
+- Duplicate events
+- Unnecessary polling
+- Repeated full-dashboard reloads
+
+Use:
+
+- Pagination
+- Indexed queries
+- Selective subscriptions
+- Efficient aggregation
+- Caching where appropriate
+- Incremental UI updates
+
+Real-time data should improve the dashboard without degrading the main website.
+
+---
+
+# 7. VERIFIED EMAIL AND USER NOTIFICATION SYSTEM
+
+ZENITH must include a professional notification system for important announcements, website updates, new features and events.
+
+## 7.1 Mandatory verified email requirement
+
+A user must have a valid and verified email address before receiving non-essential email announcements.
+
+The email verification process must be completed through the approved authentication system.
+
+Unverified email addresses must not be treated as valid announcement destinations.
+
+If a user registers using mobile authentication or a social provider that does not provide a verified email address, provide an appropriate flow to add and verify an email address.
+
+## 7.2 Notification preferences
+
+Allow users to manage their notification preferences.
+
+Possible preferences include:
+
+- Website updates
+- New feature announcements
+- Product releases
+- Events
+- Academy updates
+- Community announcements
+- Important account notifications
+- Feedback responses
+- Security notifications
+
+The user should be able to choose which non-essential announcements they want to receive.
+
+Store notification preferences in a structured database.
+
+Use clear consent and preference controls.
+
+Do not assume that account creation automatically grants consent for every type of promotional email.
+
+## 7.3 Announcement workflow
+
+When the owner or authorized administrator publishes a new update, release or event:
+
+1. Create the announcement record.
+2. Define its category.
+3. Define its publication date.
+4. Define the target audience.
+5. Select the appropriate notification channels.
+6. Respect verified email status.
+7. Respect user notification preferences.
+8. Send notifications through the approved delivery service.
+9. Record delivery status.
+10. Display the announcement on the website where appropriate.
+
+Announcements may include:
+
+- Website releases
+- New features
+- Maintenance notices
+- Events
+- Academy updates
+- Community announcements
+- Important product changes
+
+## 7.4 Email notification management
+
+Use a reliable email delivery provider or approved service.
+
+Design a notification architecture that supports:
+
+- Email templates
+- Notification queues
+- Delivery tracking
+- Retry behavior
+- Failure handling
+- Rate limiting
+- Unsubscribe preferences
+- Email verification status
+- Notification history
+
+Do not send emails directly from the browser.
+
+Use secure server-side processing.
+
+## 7.5 Account and security notifications
+
+Distinguish non-essential announcements from essential account-security messages.
+
+Essential security notifications may include:
+
+- Account security alerts
+- Verification messages
+- Account recovery
+- Important authentication events
+
+These must follow the authentication provider's security requirements and applicable law.
+
+Do not allow ordinary promotional preferences to disable necessary security verification.
+
+## 7.6 Notification dashboard
+
+The owner and authorized developers should have a private notification-management interface.
+
+It should support:
+
+- Creating announcements
+- Editing announcements
+- Scheduling announcements
+- Publishing announcements
+- Selecting notification categories
+- Managing recipient criteria
+- Viewing delivery status
+- Reviewing failed deliveries
+- Tracking engagement where appropriate and privacy-compliant
+
+Do not expose administrative notification controls to ordinary users.
+
+---
+
+# 8. DATABASE STRUCTURE AND DATA MANAGEMENT
+
+Design a normalized and maintainable database schema.
+
+Consider separate tables or equivalent structured entities for:
+
+- User profiles
+- Authentication preferences
+- User notification preferences
+- Feedback
+- Feedback responses
+- Feedback history
+- Issues
+- Issue assignments
+- Issue history
+- Error events
+- Announcements
+- Notification records
+- Notification delivery events
+- Administrative audit logs
+
+Every record should have appropriate:
+
+- Primary keys
+- Foreign keys
+- Timestamps
+- Constraints
+- Indexes
+- Ownership relationships
+- Access policies
+
+Use UUIDs or another appropriate stable identifier.
+
+Ensure that user records remain associated with the correct Clerk identity.
+
+Do not store duplicate or conflicting authentication identities.
+
+## 8.1 Data retention and deletion
+
+Define a retention policy for:
+
+- Feedback
+- Error logs
+- Issue history
+- Notification history
+- Analytics events
+- User activity records
+
+Provide a mechanism for handling user account deletion and applicable data-erasure requests.
+
+Preserve operational records only where justified by security, legal or legitimate business requirements.
+
+Avoid retaining personal data indefinitely without a clear purpose.
+
+## 8.2 Database performance
+
+Optimize the database for future growth.
+
+Include:
+
+- Appropriate indexes
+- Query optimization
+- Pagination
+- Efficient filtering
+- Connection management
+- Realtime subscription optimization
+- Data retention
+- Archiving where appropriate
+
+Do not create indexes indiscriminately.
+
+Measure query performance and justify indexes based on actual access patterns.
+
+---
+
+# 9. PHASE-SPECIFIC REQUIREMENTS
+
+## Phase 1 — Architecture and planning
+
+Produce:
+
+- Returning-user authentication architecture
+- Previous-provider recommendation design
+- Secure account-linking specification
+- Feedback database design
+- Positive and negative feedback classification
+- Issue-management architecture
+- Developer dashboard design
+- Real-time update architecture
+- Notification architecture
+- Verified-email requirements
+- Database relationships
+- Data-retention policy
+- Security and privacy controls
+- Performance strategy
+
+Identify the exact implementation responsibilities of Clerk, Supabase, PostgreSQL, Next.js and the email delivery service.
+
+## Phase 2 — Implementation
+
+Implement:
+
+- Persistent user preferences
+- Previous authentication method recommendation
+- Alternative authentication methods
+- Secure account linking
+- Feedback form
+- Positive and negative feedback categories
+- Feedback storage
+- Developer response system
+- Issue and error tracking
+- Private owner/developer dashboard
+- Real-time updates
+- Announcement management
+- Verified-email notification system
+- Notification preferences
+- Notification delivery records
+- Database indexes and access policies
+
+Provide implementation status and configuration requirements.
+
+## Phase 3 — Testing and optimization
+
+Test:
+
+- Returning-user recognition
+- Previous-provider recommendation
+- Alternative authentication methods
+- Account linking
+- Duplicate-account prevention
+- Feedback submission
+- Feedback classification
+- Developer responses
+- Issue tracking
+- Administrative access restrictions
+- Real-time updates
+- Verified-email enforcement
+- Notification preferences
+- Email delivery
+- Notification failure handling
+- Database performance
+- Privacy and security
+- Data retention
+- Account deletion
+
+Produce a complete test report and identify unresolved issues.
+
+---
+
+# 10. FINAL USER EXPERIENCE
+
+The final ZENITH experience should follow this general flow:
+
+### Returning user
+
+Visit ZENITH → Open Sign In → See a recommendation for the previous authentication method → Choose that method or another supported method → Complete authentication and required verification → Retrieve profile and preferences → Redirect to ZENITH Home.
+
+### New user
+
+Visit ZENITH → Sign Up or Create Account → Select authentication method → Complete authentication → Verify email or mobile number when required → Initialize profile → Save preferences → Redirect to ZENITH Home.
+
+### Feedback
+
+Visit feedback form → Select feedback type → Submit feedback → Store it in the appropriate category → Confirm submission → Notify authorized developers → Track response and resolution.
+
+### Developer operations
+
+Owner or authorized developer → Sign in with privileged account → Open private dashboard → View real-time metrics → Investigate feedback and errors → Assign issues → Respond to users → Track resolution → Review performance and trends.
+
+### Announcements
+
+Owner or authorized administrator → Create announcement → Select audience and channels → Confirm verified email eligibility → Apply user preferences → Publish or schedule → Deliver notifications → Track delivery results.
+
+---
+
+# FINAL QUALITY REQUIREMENT
+
+ZENITH must not simply collect data. It must organize and use data responsibly to improve the user experience, application reliability, development efficiency and future product decisions.
+
+The system must be:
+
+- Secure
+- Well organized
+- Scalable
+- Maintainable
+- Performance-conscious
+- Privacy-aware
+- Accessible
+- Professionally designed
+- Suitable for continuous development
+
+The owner and developers must have a comprehensive operational view of the platform, while ordinary users must remain protected from internal administrative information.
+
+**All administrative dashboards, internal reports, developer notes, issue investigations and operational analytics must be restricted to authorized owner and developer roles through server-side authorization and database-level security.**
