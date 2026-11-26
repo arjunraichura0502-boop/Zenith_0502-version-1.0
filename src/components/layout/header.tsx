@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { label: "Discover", href: "#welcome" },
   { label: "Academy", href: "#academy" },
   { label: "Ecosystem", href: "#market" },
-  { label: "Feedback", href: "#feedback" },
+  { label: "Workspace", href: "/workspace" },
   { label: "Contact", href: "#contact" },
 ];
 

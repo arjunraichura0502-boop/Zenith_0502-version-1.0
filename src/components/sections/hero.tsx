@@ -152,10 +152,10 @@ export function Hero() {
         {/* Actions */}
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link
-            href="#welcome"
+            href="/workspace"
             className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-black transition-transform duration-200 hover:-translate-y-0.5"
           >
-            Explore ZENITH
+            Enter Creator Workspace
             <ArrowRight className="size-4" />
           </Link>
           <button
