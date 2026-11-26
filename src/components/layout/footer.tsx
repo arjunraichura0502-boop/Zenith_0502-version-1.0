@@ -8,25 +8,25 @@ const COLUMNS = [
   {
     title: "Platform",
     links: [
-      { label: "Vision", href: "#welcome" },
-      { label: "Systems", href: "#portfolio" },
-      { label: "Services", href: "#services" },
+      { label: "Vision", href: "/discover" },
+      { label: "Systems", href: "/ecosystem" },
+      { label: "Services", href: "/contact" },
     ],
   },
   {
     title: "Ecosystem",
     links: [
-      { label: "Academy", href: "#academy" },
-      { label: "Market", href: "#market" },
-      { label: "Journal", href: "#journal" },
+      { label: "Academy", href: "/academy" },
+      { label: "Market", href: "/academy#market" },
+      { label: "Journal", href: "/academy#journal" },
     ],
   },
   {
     title: "Connect",
     links: [
-      { label: "Feedback", href: "#feedback" },
-      { label: "Contact", href: "#contact" },
-      { label: "Back to Top", href: "#home" },
+      { label: "Feedback", href: "/feedback" },
+      { label: "Contact", href: "/contact" },
+      { label: "Back to Top", href: "/" },
     ],
   },
 ];

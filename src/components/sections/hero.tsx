@@ -15,10 +15,10 @@ const STATS = [
 ];
 
 const DISCIPLINE_CAPTIONS = [
-  { num: "01", label: "Architecture", href: "#portfolio" },
-  { num: "02", label: "Learning Tracks", href: "#academy" },
-  { num: "03", label: "Digital Blueprints", href: "#market" },
-  { num: "04", label: "Member Feedback", href: "#feedback" },
+  { num: "01", label: "Architecture", href: "/ecosystem#portfolio" },
+  { num: "02", label: "Learning Tracks", href: "/academy" },
+  { num: "03", label: "Digital Blueprints", href: "/academy#market" },
+  { num: "04", label: "Member Feedback", href: "/feedback" },
 ];
 
 export function Hero() {
@@ -146,7 +146,7 @@ export function Hero() {
         {/* Actions */}
         <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
           <Link
-            href="/workspace"
+            href="/creator"
             className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-black transition-transform duration-200 hover:-translate-y-0.5"
           >
             Enter Creator Workspace

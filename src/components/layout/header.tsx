@@ -9,11 +9,11 @@ import { useZenith } from "@/components/providers/zenith-provider";
 import { isStaffRole } from "@/lib/zenith-logic";
 
 const NAV_LINKS = [
-  { label: "Discover", href: "#welcome" },
-  { label: "Academy", href: "#academy" },
-  { label: "Ecosystem", href: "#market" },
-  { label: "Workspace", href: "/workspace" },
-  { label: "Contact", href: "#contact" },
+  { label: "Discover", href: "/discover" },
+  { label: "Academy", href: "/academy" },
+  { label: "Ecosystem", href: "/ecosystem" },
+  { label: "Workspace", href: "/creator" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Header() {
