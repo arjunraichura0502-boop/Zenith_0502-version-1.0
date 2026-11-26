@@ -61,7 +61,7 @@ export default function Header() {
               alt="ZENITH crest logo"
               width={32}
               height={32}
-              className="h-full w-full scale-[1.48] object-cover"
+              className="h-full w-full object-contain p-1"
               referrerPolicy="no-referrer"
             />
           </span>
@@ -71,7 +71,7 @@ export default function Header() {
         </button>
 
         {/* Center navigation */}
-        <nav className="hidden items-center gap-8 text-sm font-medium text-[#A0A0A0] lg:flex">
+        <nav className="hidden min-w-0 items-center justify-center gap-5 text-sm font-medium text-[#A0A0A0] xl:flex 2xl:gap-8">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -88,7 +88,7 @@ export default function Header() {
           {isStaffRole(role) ? (
             <Link
               href="/admin"
-              className="hidden items-center gap-1.5 rounded-md border border-[rgba(255,255,255,0.14)] px-3 py-2 text-xs font-medium text-[#A0A0A0] whitespace-nowrap shrink-0 transition-colors hover:border-white hover:text-white sm:inline-flex"
+              className="hidden items-center gap-1.5 rounded-md border border-[rgba(255,255,255,0.14)] px-3 py-2 text-xs font-medium text-[#A0A0A0] whitespace-nowrap shrink-0 transition-colors hover:border-white hover:text-white xl:inline-flex"
             >
               <Shield className="size-3.5" />
               Ops
@@ -110,7 +110,7 @@ export default function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={open}
-            className="flex size-9 items-center justify-center rounded-md border border-[rgba(255,255,255,0.14)] text-white transition-colors hover:bg-white/5 lg:hidden"
+            className="flex size-9 items-center justify-center rounded-md border border-[rgba(255,255,255,0.14)] text-white transition-colors hover:bg-white/5 xl:hidden"
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -124,7 +124,7 @@ export default function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-b border-[rgba(255,255,255,0.14)] bg-black lg:hidden"
+            className="overflow-hidden border-b border-[rgba(255,255,255,0.14)] bg-black xl:hidden"
           >
             <div className="flex flex-col gap-1 px-6 pb-5 pt-2">
               {NAV_LINKS.map((link) => (

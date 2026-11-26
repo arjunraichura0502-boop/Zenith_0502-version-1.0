@@ -59,13 +59,13 @@ export function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative flex min-h-screen flex-col justify-end overflow-hidden bg-black"
+      className="relative flex min-h-[max(760px,100svh)] flex-col overflow-hidden bg-black"
     >
       {/* Cinematic monochrome atmospheric background */}
       <motion.div
         aria-hidden="true"
         style={{ y: bgY, opacity: bgOpacity }}
-        className="pointer-events-none absolute inset-0"
+        className="pointer-events-none absolute inset-0 z-0"
       >
         <div
           className="absolute inset-0"
@@ -90,7 +90,7 @@ export function Hero() {
         />
         {/* Subtle grain texture via repeating gradient */}
         <div
-          className="absolute inset-0 opacity-[0.03]"
+          className="absolute inset-0 opacity-[0.012]"
           style={{
             backgroundImage:
               "repeating-linear-gradient(90deg, #fff 0px, #fff 1px, transparent 1px, transparent 3px)",
@@ -98,22 +98,16 @@ export function Hero() {
         />
       </motion.div>
 
-      {/* Editorial brand plate — top left */}
-      <div className="absolute inset-x-0 top-0 z-10 mx-auto w-full max-w-[1400px] px-6 pt-24 sm:px-10 sm:pt-28">
-        <div className="flex items-start justify-between">
-          <div className="flex flex-col gap-3">
-            <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#A0A0A0]">
-              ZENITH / Vol. 01
-            </span>
-            <span className="font-mono text-xs tracking-[0.2em] text-[#6F6F6F]">
-              Learn. Create. Connect. Grow.
-            </span>
-          </div>
+      {/* Main editorial content stays in one predictable vertical flow. */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-6 pb-12 pt-28 sm:px-10 sm:pb-16 sm:pt-32 lg:pb-20">
+        <div className="mb-10 flex flex-col gap-3">
+          <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#A0A0A0]">
+            ZENITH / Vol. 01
+          </span>
+          <span className="font-mono text-xs tracking-[0.2em] text-[#6F6F6F]">
+            Learn. Create. Connect. Grow.
+          </span>
         </div>
-      </div>
-
-      {/* Main editorial content — bottom aligned */}
-      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-6 pb-16 sm:px-10 sm:pb-20">
         {/* Brand crest */}
         <button
           type="button"
@@ -126,7 +120,7 @@ export function Hero() {
               alt="ZENITH Crest"
               width={48}
               height={48}
-              className="h-full w-full scale-[1.48] object-cover"
+              className="h-full w-full object-contain p-1"
               referrerPolicy="no-referrer"
             />
           </span>
@@ -136,21 +130,21 @@ export function Hero() {
         </button>
 
         {/* Typewriter headline */}
-        <div className="min-h-[4.5rem] sm:min-h-[6rem]">
-          <h1 className="font-display text-4xl font-medium leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
+        <div className="min-h-[8.2rem] sm:min-h-[9.5rem] lg:min-h-[7.2rem]">
+          <h1 className="max-w-[920px] font-display text-[clamp(2.4rem,8vw,3.4rem)] font-medium leading-[1.04] tracking-tight text-white sm:text-[clamp(3rem,6vw,4.5rem)] lg:text-[clamp(4rem,5.5vw,5.5rem)]">
             {typed}
             <span className="ml-1 inline-block w-[3px] animate-pulse bg-white align-middle" style={{ height: "0.85em" }} />
           </h1>
         </div>
 
         {/* Introduction */}
-        <p className="mt-6 max-w-xl text-base leading-[1.6] text-[#A0A0A0] sm:text-lg">
+        <p className="mt-4 max-w-xl text-base leading-[1.6] text-[#A0A0A0] sm:mt-5 sm:text-lg">
           Structured learning, creative engineering craft, curated resources, and
           member-guided feedback organized in one calm, high-contrast workspace.
         </p>
 
         {/* Actions */}
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
           <Link
             href="/workspace"
             className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-black transition-transform duration-200 hover:-translate-y-0.5"
@@ -168,7 +162,7 @@ export function Hero() {
         </div>
 
         {/* Real platform statistics */}
-        <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[rgba(255,255,255,0.14)] sm:grid-cols-4">
+        <div className="mt-9 grid grid-cols-2 gap-px sm:mt-10 overflow-hidden rounded-lg border border-[rgba(255,255,255,0.14)] sm:grid-cols-4">
           {STATS.map((stat) => (
             <div
               key={stat.label}
@@ -185,7 +179,7 @@ export function Hero() {
         </div>
 
         {/* Discipline index */}
-        <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-[rgba(255,255,255,0.14)] pt-5">
+        <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-[rgba(255,255,255,0.14)] pt-5">
           {DISCIPLINE_CAPTIONS.map((item) => (
             <Link
               key={item.num}
