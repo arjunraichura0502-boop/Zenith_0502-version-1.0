@@ -1,29 +1,18 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowRight, Megaphone, Palette, Sparkles } from "lucide-react";
-import {
-  useZenith,
-  type ZenithMotion,
-} from "@/components/providers/zenith-provider";
-import { ZENITH_THEMES } from "@/lib/zenith-logic";
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { useZenith } from "@/components/providers/zenith-provider";
 
-const HeroScene = dynamic(() => import("@/components/3d/hero-scene"), {
-  ssr: false,
-  loading: () => null,
-});
-
-const MOTION_MODES: { id: ZenithMotion; label: string }[] = [
-  { id: "full", label: "Full" },
-  { id: "subtle", label: "Subtle" },
-  { id: "reduced", label: "Reduced" },
+const STATS = [
+  { value: "6", label: "Learning Tracks" },
+  { value: "12+", label: "Digital Blueprints" },
+  { value: "4", label: "Companion Guides" },
+  { value: "∞", label: "Creative Potential" },
 ];
-
-const EMBERS_HERO_PLATE =
-  "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261123_061107_c3030a30-c49e-4b74-be3f-c8a0750c193b.png&w=1344&q=85";
 
 const DISCIPLINE_CAPTIONS = [
   { num: "01", label: "Architecture", href: "#portfolio" },
@@ -33,108 +22,138 @@ const DISCIPLINE_CAPTIONS = [
 ];
 
 export function Hero() {
-  const {
-    theme,
-    setTheme,
-    motion: motionMode,
-    setMotion,
-    setBrandModalOpen,
-    setUpdatesModalOpen,
-  } = useZenith();
+  const { setBrandModalOpen, setUpdatesModalOpen } = useZenith();
+  const sectionRef = useRef<HTMLElement>(null);
+  const [typed, setTyped] = useState("");
+  const fullText = "Learn deeper. Build cleanly. Reach your summit.";
+  const typedRef = useRef<number | null>(null);
 
-  const isEmbers = theme === "embers";
-  const reduced = motionMode === "reduced";
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const bgOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+
+  useEffect(() => {
+    const startDelay = 600;
+    const charDelay = 38;
+    let i = 0;
+    const startTimer = window.setTimeout(() => {
+      const tick = () => {
+        if (i < fullText.length) {
+          setTyped(fullText.slice(0, i + 1));
+          i++;
+          typedRef.current = window.setTimeout(tick, charDelay);
+        }
+      };
+      tick();
+    }, startDelay);
+    return () => {
+      window.clearTimeout(startTimer);
+      if (typedRef.current) window.clearTimeout(typedRef.current);
+    };
+  }, []);
 
   return (
     <section
       id="home"
-      className="relative flex min-h-[85svh] flex-col justify-between overflow-hidden bg-sky pt-16"
+      ref={sectionRef}
+      className="relative flex min-h-screen flex-col justify-end overflow-hidden bg-black"
     >
-      <HeroScene theme={theme} motion={motionMode} />
+      {/* Cinematic monochrome atmospheric background */}
+      <motion.div
+        aria-hidden="true"
+        style={{ y: bgY, opacity: bgOpacity }}
+        className="pointer-events-none absolute inset-0"
+      >
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse at 50% 70%, #1a1a1a 0%, #0a0a0a 40%, #000000 80%)",
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(circle at 30% 40%, rgba(60,60,60,0.35) 0%, transparent 60%)",
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(0,0,0,0.6) 0%, transparent 30%, transparent 60%, rgba(0,0,0,0.85) 100%)",
+          }}
+        />
+        {/* Subtle grain texture via repeating gradient */}
+        <div
+          className="absolute inset-0 opacity-[0.03]"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(90deg, #fff 0px, #fff 1px, transparent 1px, transparent 3px)",
+          }}
+        />
+      </motion.div>
 
-      {/* Embers Foundry atmospheric architectural courtyard plate + Rule 4 protective dark scrim */}
-      {isEmbers ? (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-          <motion.img
-            src={EMBERS_HERO_PLATE}
-            alt=""
-            referrerPolicy="no-referrer"
-            initial={reduced ? false : { scale: 1.12, opacity: 0.72 }}
-            animate={{ scale: 1, opacity: 0.52 }}
-            transition={{ duration: 1.35, ease: [0.25, 1, 0.5, 1] }}
-            className="h-full w-full object-cover object-center"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(135deg, rgba(10, 15, 28, 0.76) 0%, rgba(18, 17, 16, 0.84) 60%, rgba(18, 17, 16, 0.90) 100%)",
-            }}
-          />
+      {/* Editorial brand plate — top left */}
+      <div className="absolute inset-x-0 top-0 z-10 mx-auto w-full max-w-[1400px] px-6 pt-24 sm:px-10 sm:pt-28">
+        <div className="flex items-start justify-between">
+          <div className="flex flex-col gap-3">
+            <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#A0A0A0]">
+              ZENITH / Vol. 01
+            </span>
+            <span className="font-mono text-xs tracking-[0.2em] text-[#6F6F6F]">
+              Learn. Create. Connect. Grow.
+            </span>
+          </div>
         </div>
-      ) : (
-        <>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-background/95 via-background/82 to-background/35 sm:from-background/90 sm:via-background/65 sm:to-transparent"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/50 via-transparent to-background/88"
-          />
-        </>
-      )}
+      </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-start justify-center px-6 py-10 sm:py-12">
+      {/* Main editorial content — bottom aligned */}
+      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-6 pb-16 sm:px-10 sm:pb-20">
+        {/* Brand crest */}
         <button
           type="button"
           onClick={() => setBrandModalOpen(true)}
-          className="group mb-5 inline-flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-2 text-left shadow-sm transition-colors hover:border-gold"
+          className="group mb-8 inline-flex items-center gap-3 text-left transition-opacity hover:opacity-80"
         >
-          <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-white">
+          <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[rgba(255,255,255,0.14)] bg-white">
             <Image
               src="/assets/aistudio/Zenith-logo1_5972ae20.png"
               alt="ZENITH Crest"
-              width={40}
-              height={40}
+              width={48}
+              height={48}
               className="h-full w-full scale-[1.48] object-cover"
               referrerPolicy="no-referrer"
             />
           </span>
-          <span className="text-sm font-medium text-foreground">
-            Explore ZENITH Crest &amp; Blueprint
+          <span className="font-display text-3xl font-semibold tracking-[0.2em] text-white sm:text-4xl">
+            ZENITH
           </span>
-          <ArrowRight className="size-4 shrink-0 text-gold transition-transform group-hover:translate-x-0.5" />
         </button>
 
-        {/* Masked Embers-style slide typography reveal */}
-        <div className="overflow-hidden">
-          <motion.h1
-            initial={reduced ? false : { y: "100%", opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.9, ease: [0.33, 1, 0.68, 1] }}
-            className="max-w-3xl font-display text-4xl font-semibold leading-[1.08] tracking-tight text-foreground [text-wrap:balance] sm:text-6xl"
-          >
-            Learn deeper. Build cleanly. Reach your summit.
-          </motion.h1>
+        {/* Typewriter headline */}
+        <div className="min-h-[4.5rem] sm:min-h-[6rem]">
+          <h1 className="font-display text-4xl font-medium leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-7xl">
+            {typed}
+            <span className="ml-1 inline-block w-[3px] animate-pulse bg-white align-middle" style={{ height: "0.85em" }} />
+          </h1>
         </div>
 
-        <div className="mt-4 overflow-hidden">
-          <motion.p
-            initial={reduced ? false : { y: "60%", opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.85, delay: 0.12, ease: [0.33, 1, 0.68, 1] }}
-            className="text-base leading-[1.68] text-foreground/90 sm:text-lg"
-          >
-            Structured learning, creative engineering craft, curated resources, and
-            member-guided feedback organized in one calm, high-contrast workspace.
-          </motion.p>
-        </div>
+        {/* Introduction */}
+        <p className="mt-6 max-w-xl text-base leading-[1.6] text-[#A0A0A0] sm:text-lg">
+          Structured learning, creative engineering craft, curated resources, and
+          member-guided feedback organized in one calm, high-contrast workspace.
+        </p>
 
-        <div className="mt-7 flex flex-wrap items-center gap-3.5">
+        {/* Actions */}
+        <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link
             href="#welcome"
-            className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-sm transition-transform duration-200 hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-black transition-transform duration-200 hover:-translate-y-0.5"
           >
             Explore ZENITH
             <ArrowRight className="size-4" />
@@ -142,98 +161,43 @@ export function Hero() {
           <button
             type="button"
             onClick={() => setUpdatesModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-lg border-2 border-border bg-card px-5 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-gold hover:bg-secondary"
+            className="inline-flex items-center gap-2 rounded-lg border border-[rgba(255,255,255,0.28)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/5"
           >
-            <Megaphone className="size-4 text-gold" />
             Release Updates
           </button>
         </div>
 
-        {/* Embers 01-04 discipline index strip */}
-        <div className="mt-10 grid w-full max-w-3xl grid-cols-2 gap-3 border-t border-border/80 pt-5 sm:grid-cols-4">
+        {/* Real platform statistics */}
+        <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-[rgba(255,255,255,0.14)] sm:grid-cols-4">
+          {STATS.map((stat) => (
+            <div
+              key={stat.label}
+              className="flex flex-col gap-1 bg-[#0a0a0a] px-5 py-4"
+            >
+              <span className="font-display text-2xl font-semibold text-white sm:text-3xl">
+                {stat.value}
+              </span>
+              <span className="font-mono text-xs uppercase tracking-wider text-[#6F6F6F]">
+                {stat.label}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Discipline index */}
+        <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-[rgba(255,255,255,0.14)] pt-5">
           {DISCIPLINE_CAPTIONS.map((item) => (
             <Link
               key={item.num}
               href={item.href}
-              className="group flex flex-col gap-0.5 rounded-lg bg-card/90 px-3 py-2 text-left transition-colors hover:bg-secondary"
+              className="group inline-flex items-baseline gap-2 text-sm text-[#A0A0A0] transition-colors hover:text-white"
             >
-              <span className="font-mono text-xs font-semibold text-gold-readable">
-                {item.num}
-              </span>
-              <span className="text-sm font-medium text-foreground underline decoration-border underline-offset-4 group-hover:decoration-current">
+              <span className="font-mono text-xs text-[#6F6F6F]">{item.num}</span>
+              <span className="underline decoration-[rgba(255,255,255,0.14)] underline-offset-4 group-hover:decoration-white">
                 {item.label}
               </span>
             </Link>
           ))}
-        </div>
-      </div>
-
-      {/* Studio Theme & Motion Control Bar (keeps top navigation bar uncluttered) */}
-      <div className="relative z-10 border-t border-border bg-card">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-6">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
-              <Palette className="size-3.5 text-gold" />
-              Theme
-            </span>
-            <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Theme selector">
-              {ZENITH_THEMES.map((item) => {
-                const active = theme === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setTheme(item.id)}
-                    aria-pressed={active}
-                    className={`inline-flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors sm:px-3 ${
-                      active
-                        ? "border-gold bg-secondary text-foreground shadow-xs"
-                        : "border-border bg-background text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="flex size-3.5 items-center justify-center rounded-sm border border-foreground/30"
-                      style={{ backgroundColor: item.swatchBg }}
-                    >
-                      <span
-                        className="size-1.5 rounded-full"
-                        style={{ backgroundColor: item.swatchAccent }}
-                      />
-                    </span>
-                    {item.shortLabel}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 sm:gap-3">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
-              <Sparkles className="size-3.5 text-gold" />
-              Motion
-            </span>
-            <div className="flex items-center gap-1 rounded-lg bg-secondary p-1" role="group" aria-label="Motion intensity">
-              {MOTION_MODES.map((m) => {
-                const active = motionMode === m.id;
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => setMotion(m.id)}
-                    aria-pressed={active}
-                    className={`rounded-md px-2.5 py-1 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
-                      active
-                        ? "bg-card text-foreground shadow-sm"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    {m.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
         </div>
       </div>
     </section>

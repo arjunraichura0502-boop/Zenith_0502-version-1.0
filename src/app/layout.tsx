@@ -1,24 +1,18 @@
 import type { Metadata } from "next";
-import { Cinzel, Cormorant_Garamond, JetBrains_Mono, Manrope } from "next/font/google";
+import { Archivo, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ZenithProvider } from "@/components/providers/zenith-provider";
 
-const manrope = Manrope({
+const archivo = Archivo({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-manrope",
+  variable: "--font-archivo",
 });
 
-const cormorant = Cormorant_Garamond({
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-cormorant",
-});
-
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-cinzel",
+  weight: ["400", "500", "600"],
+  variable: "--font-inter-tight",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -48,7 +42,7 @@ export default function RootLayout({
       lang="en"
       data-theme="ivory"
       data-motion="full"
-      className={`${manrope.variable} ${cormorant.variable} ${cinzel.variable} ${jetbrainsMono.variable}`}
+      className={`${archivo.variable} ${interTight.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="font-sans">

@@ -36,45 +36,45 @@ export default function Footer() {
     useZenith();
 
   return (
-    <footer className="border-t border-border bg-[var(--surface-band)] py-10">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="flex flex-col gap-8 md:flex-row md:justify-between">
+    <footer className="border-t border-[rgba(255,255,255,0.14)] bg-black py-12">
+      <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
+        <div className="flex flex-col gap-10 md:flex-row md:justify-between">
           <div className="max-w-xs">
             <button
               type="button"
               onClick={() => setBrandModalOpen(true)}
-              className="flex items-center gap-3 text-left transition-opacity hover:opacity-85"
+              className="flex items-center gap-3 text-left transition-opacity hover:opacity-80"
             >
-              <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-white">
+              <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[rgba(255,255,255,0.14)] bg-white">
                 <Image
                   src="/assets/aistudio/Zenith-logo1_5972ae20.png"
                   alt="ZENITH Crest Logo"
-                  width={40}
-                  height={40}
+                  width={36}
+                  height={36}
                   className="h-full w-full scale-[1.48] object-cover"
                   referrerPolicy="no-referrer"
                 />
               </span>
-              <span className="font-display text-2xl font-semibold tracking-[0.24em] text-foreground">
+              <span className="font-display text-xl font-semibold tracking-[0.2em] text-white">
                 ZENITH
               </span>
             </button>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-4 text-sm leading-relaxed text-[#A0A0A0]">
               A global workspace for learning, creative engineering, curated
               resources, and member-guided progress.
             </p>
-            <div className="mt-3 flex flex-wrap gap-4 text-sm font-semibold text-gold-readable">
+            <div className="mt-4 flex flex-wrap gap-4 text-sm font-medium text-[#A0A0A0]">
               <button
                 type="button"
                 onClick={() => setProfileDrawerOpen(true)}
-                className="underline underline-offset-4"
+                className="underline decoration-[rgba(255,255,255,0.14)] underline-offset-4 transition-colors hover:text-white hover:decoration-white"
               >
                 Member Profile
               </button>
               <button
                 type="button"
                 onClick={() => setUpdatesModalOpen(true)}
-                className="underline underline-offset-4"
+                className="underline decoration-[rgba(255,255,255,0.14)] underline-offset-4 transition-colors hover:text-white hover:decoration-white"
               >
                 Release Notes
               </button>
@@ -84,7 +84,7 @@ export default function Footer() {
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {COLUMNS.map((col) => (
               <div key={col.title}>
-                <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-gold-readable">
+                <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-[#6F6F6F]">
                   {col.title}
                 </p>
                 <ul className="space-y-2">
@@ -92,7 +92,7 @@ export default function Footer() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-sm font-medium text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-current"
+                        className="text-sm font-medium text-[#A0A0A0] underline decoration-[rgba(255,255,255,0.14)] underline-offset-4 transition-colors hover:text-white hover:decoration-white"
                       >
                         {link.label}
                       </Link>
@@ -103,7 +103,7 @@ export default function Footer() {
             ))}
           </div>
         </div>
-        <div className="mt-8 border-t border-border pt-5 text-center text-xs text-muted-foreground">
+        <div className="mt-10 border-t border-[rgba(255,255,255,0.14)] pt-5 text-center font-mono text-xs text-[#6F6F6F]">
           &copy; {new Date().getFullYear()} ZENITH. All rights reserved.
         </div>
       </div>
