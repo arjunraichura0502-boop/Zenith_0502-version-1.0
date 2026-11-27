@@ -382,17 +382,17 @@ export function EcosystemStudio() {
                   className="absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(to top, rgba(10, 15, 28, 0.92) 0%, rgba(10, 15, 28, 0.65) 55%, rgba(10, 15, 28, 0.28) 100%)",
+                      "linear-gradient(to top, rgba(8, 11, 18, 0.92) 0%, rgba(8, 11, 18, 0.65) 55%, rgba(8, 11, 18, 0.28) 100%)",
                   }}
                 />
                 <div className="relative z-10 p-5">
-                  <span className="font-mono text-xs font-semibold text-[#E5C158]">
+                  <span className="font-mono text-xs font-semibold text-[#E7B878]">
                     {card.num}
                   </span>
-                  <h3 className="mt-0.5 font-display text-2xl font-semibold text-[#F8F7F4]">
+                  <h3 className="mt-0.5 font-display text-2xl font-semibold text-[#F4F7FC]">
                     {card.title}
                   </h3>
-                  <p className="mt-1 text-sm leading-snug text-[#CBD2D9]">
+                  <p className="mt-1 text-sm leading-snug text-[#A8B4C8]">
                     {card.detail}
                   </p>
                 </div>
