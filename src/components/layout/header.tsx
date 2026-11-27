@@ -43,7 +43,7 @@ export default function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-[rgba(255,255,255,0.14)] bg-black/80 backdrop-blur-md"
+          ? "border-b border-[rgba(255,255,255,0.14)] bg-[#080B12]/85 backdrop-blur-md"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -124,7 +124,7 @@ export default function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-b border-[rgba(255,255,255,0.14)] bg-black xl:hidden"
+            className="overflow-hidden border-b border-border bg-[#080B12] xl:hidden"
           >
             <div className="flex flex-col gap-1 px-6 pb-5 pt-2">
               {NAV_LINKS.map((link) => (

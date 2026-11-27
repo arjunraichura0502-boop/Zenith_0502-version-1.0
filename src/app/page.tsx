@@ -13,7 +13,7 @@ import { CompanionSystem } from "@/components/companion/companion-system";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-black">
+    <div className="zenith-ambient-background flex min-h-screen flex-col">
       <Header />
       <main className="flex flex-1 flex-col">
         <Hero />

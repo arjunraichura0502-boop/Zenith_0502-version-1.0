@@ -35,7 +35,7 @@ export function Manifesto() {
     <section
       id="manifesto"
       ref={ref}
-      className="flex min-h-screen items-center justify-center overflow-hidden bg-black px-6 py-24"
+      className="zenith-midnight-grid flex min-h-screen items-center justify-center overflow-hidden px-6 py-24"
     >
       <div className="mx-auto max-w-4xl text-center">
         <motion.p

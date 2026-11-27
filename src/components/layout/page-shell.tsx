@@ -7,7 +7,7 @@ import { CompanionSystem } from "@/components/companion/companion-system";
 
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-black">
+    <div className="zenith-ambient-background flex min-h-screen flex-col">
       <Header />
       <main className="flex flex-1 flex-col pt-16">{children}</main>
       <Footer />

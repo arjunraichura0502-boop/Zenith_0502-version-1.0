@@ -59,7 +59,7 @@ export function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative flex min-h-[max(760px,100svh)] flex-col overflow-hidden bg-black"
+      className="zenith-ambient-background relative flex min-h-[max(760px,100svh)] flex-col overflow-hidden"
     >
       {/* Cinematic monochrome atmospheric background */}
       <motion.div
@@ -71,14 +71,14 @@ export function Hero() {
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse at 50% 70%, #1a1a1a 0%, #0a0a0a 40%, #000000 80%)",
+              "radial-gradient(ellipse at 50% 70%, rgba(124, 140, 255, 0.16) 0%, rgba(17, 27, 43, 0.7) 40%, transparent 80%)",
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 30% 40%, rgba(60,60,60,0.35) 0%, transparent 60%)",
+              "radial-gradient(circle at 30% 40%, rgba(69, 214, 197, 0.08) 0%, transparent 60%)",
           }}
         />
         <div

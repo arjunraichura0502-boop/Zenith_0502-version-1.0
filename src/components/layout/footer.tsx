@@ -36,7 +36,7 @@ export default function Footer() {
     useZenith();
 
   return (
-    <footer className="border-t border-[rgba(255,255,255,0.14)] bg-black py-12">
+    <footer className="border-t border-border bg-[#0D1320] py-12">
       <div className="mx-auto max-w-[1400px] px-6 sm:px-10">
         <div className="flex flex-col gap-10 md:flex-row md:justify-between">
           <div className="max-w-xs">

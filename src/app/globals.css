@@ -5,38 +5,44 @@
 
 :root,
 [data-theme="ivory"] {
-  --bg-page: #000000;
-  --bg-light: #DADADA;
-  --bg-surface-light: #CDCDCD;
-  --bg-paper: #F2F2F0;
-  --bg-dark-card: #262626;
-  --text-primary: #F4F4F4;
-  --text-secondary: #A0A0A0;
-  --text-dark: #111111;
-  --text-dark-secondary: #6F6F6F;
-  --border-subtle: rgba(255,255,255,0.14);
-  --border-strong: rgba(255,255,255,0.28);
+  --bg-page: #080B12;
+  --bg-light: #F4F7FC;
+  --bg-surface-light: #E8EDF5;
+  --bg-paper: #F4F7FC;
+  --bg-dark-card: #111B2B;
+  --text-primary: #F4F7FC;
+  --text-secondary: #A8B4C8;
+  --text-dark: #080B12;
+  --text-dark-secondary: #526078;
+  --border-subtle: #263449;
+  --border-strong: #3A4C68;
 
-  --background: #000000;
-  --foreground: #F4F4F4;
-  --card: #262626;
-  --card-foreground: #F4F4F4;
-  --popover: #262626;
-  --popover-foreground: #F4F4F4;
-  --primary: #F4F4F4;
-  --primary-foreground: #111111;
-  --secondary: #1A1A1A;
-  --secondary-foreground: #F4F4F4;
-  --muted: #1F1F1F;
-  --muted-foreground: #A0A0A0;
-  --accent: #DADADA;
-  --accent-foreground: #111111;
-  --destructive: #E04545;
-  --destructive-foreground: #F4F4F4;
-  --border: rgba(255,255,255,0.14);
-  --input: rgba(255,255,255,0.22);
-  --ring: #F4F4F4;
-  --radius: 0.5rem;
+  --background: #080B12;
+  --foreground: #F4F7FC;
+  --card: #111B2B;
+  --card-foreground: #F4F7FC;
+  --popover: #111B2B;
+  --popover-foreground: #F4F7FC;
+  --primary: #7C8CFF;
+  --primary-foreground: #080B12;
+  --secondary: #0D1320;
+  --secondary-foreground: #F4F7FC;
+  --muted: #172438;
+  --muted-foreground: #748198;
+  --accent: #45D6C5;
+  --accent-foreground: #080B12;
+  --destructive: #F06C78;
+  --destructive-foreground: #080B12;
+  --border: #263449;
+  --input: #3A4C68;
+  --ring: #7C8CFF;
+  --gold: #E7B878;
+  --gold-text: #E7B878;
+  --champagne: #E7B878;
+  --surface-band: #0D1320;
+  --surface-warm: #111B2B;
+  --surface-sky: #0D1320;
+  --radius: 0.75rem;
 
   --font-heading: "Archivo", "Arial Narrow", Arial, sans-serif;
   --font-body: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
@@ -62,11 +68,11 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-gold: var(--text-secondary);
-  --color-gold-text: var(--text-secondary);
+  --color-gold: var(--gold);
+  --color-gold-text: var(--gold-text);
   --color-sky: var(--bg-dark-card);
-  --color-mint: var(--muted);
-  --color-champagne: var(--text-secondary);
+  --color-mint: var(--accent);
+  --color-champagne: var(--champagne);
   --font-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --font-display: "Archivo", "Arial Narrow", Arial, sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -128,7 +134,31 @@ p {
 }
 
 .text-gold-readable {
-  color: var(--text-secondary);
+  color: var(--gold-text);
+}
+
+.zenith-ambient-background {
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(124, 140, 255, 0.13), transparent 42%),
+    radial-gradient(ellipse at 82% 24%, rgba(69, 214, 197, 0.08), transparent 38%),
+    linear-gradient(180deg, #080B12 0%, #0D1320 52%, #080B12 100%);
+}
+
+.zenith-midnight-grid {
+  background-color: #080B12;
+  background-image:
+    linear-gradient(rgba(38, 52, 73, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(38, 52, 73, 0.22) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.zenith-editorial-paper {
+  background: #F4F7FC;
+  color: #080B12;
+}
+
+.zenith-quiet-surface {
+  background: #0D1320;
 }
 
 [data-motion="reduced"] *,
@@ -138,6 +168,52 @@ p {
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
+}
+
+[data-theme="midnight"],
+[data-theme="emerald"],
+[data-theme="volt"],
+[data-theme="embers"],
+[data-theme="slate"] {
+  --background: #080B12;
+  --foreground: #F4F7FC;
+  --card: #111B2B;
+  --card-foreground: #F4F7FC;
+  --popover: #111B2B;
+  --popover-foreground: #F4F7FC;
+  --secondary: #0D1320;
+  --secondary-foreground: #F4F7FC;
+  --muted: #172438;
+  --muted-foreground: #A8B4C8;
+  --border: #263449;
+  --input: #3A4C68;
+  --primary-foreground: #080B12;
+  --destructive-foreground: #080B12;
+}
+
+[data-theme="midnight"] {
+  --primary: #7C8CFF;
+  --ring: #7C8CFF;
+}
+
+[data-theme="emerald"] {
+  --primary: #45D6C5;
+  --ring: #45D6C5;
+}
+
+[data-theme="volt"] {
+  --primary: #E7B878;
+  --ring: #E7B878;
+}
+
+[data-theme="embers"] {
+  --primary: #E7B878;
+  --ring: #E7B878;
+}
+
+[data-theme="slate"] {
+  --primary: #7C8CFF;
+  --ring: #7C8CFF;
 }
 
 @media (prefers-reduced-motion: reduce) {
