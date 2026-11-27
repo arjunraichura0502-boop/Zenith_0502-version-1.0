@@ -43,7 +43,7 @@ export function Manifesto() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-8 font-mono text-xs uppercase tracking-[0.3em] text-[#6F6F6F]"
+          className="mb-8 font-mono text-xs uppercase tracking-[0.3em] text-[#748198]"
         >
           The ZENITH Manifesto
         </motion.p>
@@ -65,7 +65,7 @@ export function Manifesto() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="mx-auto mt-10 max-w-md text-base leading-[1.6] text-[#A0A0A0]"
+          className="mx-auto mt-10 max-w-md text-base leading-[1.6] text-[#A8B4C8]"
         >
           A workspace built on the belief that deep work, honest craft, and
           community-driven progress are the foundations of meaningful growth.

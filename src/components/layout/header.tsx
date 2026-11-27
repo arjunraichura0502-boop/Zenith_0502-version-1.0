@@ -43,7 +43,7 @@ export default function Header() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-[rgba(255,255,255,0.14)] bg-[#080B12]/85 backdrop-blur-md"
+          ? "border-b border-[#263449] bg-[#080B12]/85 backdrop-blur-md"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -55,7 +55,7 @@ export default function Header() {
           aria-label="Open ZENITH brand and platform details"
           className="flex items-center gap-3 whitespace-nowrap shrink-0 text-left transition-opacity hover:opacity-80"
         >
-          <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[rgba(255,255,255,0.14)] bg-white">
+          <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-[#263449] bg-[#F4F7FC]">
             <Image
               src="/assets/aistudio/Zenith-logo1_5972ae20.png"
               alt="ZENITH crest logo"
@@ -65,18 +65,18 @@ export default function Header() {
               referrerPolicy="no-referrer"
             />
           </span>
-          <span className="font-display text-lg font-semibold tracking-[0.2em] text-white">
+          <span className="font-display text-lg font-semibold tracking-[0.2em] text-[#F4F7FC]">
             ZENITH
           </span>
         </button>
 
         {/* Center navigation */}
-        <nav className="hidden min-w-0 items-center justify-center gap-5 text-sm font-medium text-[#A0A0A0] xl:flex 2xl:gap-8">
+        <nav className="hidden min-w-0 items-center justify-center gap-5 text-sm font-medium text-[#A8B4C8] xl:flex 2xl:gap-8">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="relative py-2 whitespace-nowrap shrink-0 transition-colors hover:text-white"
+              className="relative py-2 whitespace-nowrap shrink-0 transition-colors hover:text-[#F4F7FC]"
             >
               {link.label}
             </Link>
@@ -88,7 +88,7 @@ export default function Header() {
           {isStaffRole(role) ? (
             <Link
               href="/admin"
-              className="hidden items-center gap-1.5 rounded-md border border-[rgba(255,255,255,0.14)] px-3 py-2 text-xs font-medium text-[#A0A0A0] whitespace-nowrap shrink-0 transition-colors hover:border-white hover:text-white xl:inline-flex"
+              className="hidden items-center gap-1.5 rounded-md border border-[#263449] px-3 py-2 text-xs font-medium text-[#A8B4C8] whitespace-nowrap shrink-0 transition-colors hover:border-[#7C8CFF] hover:text-[#F4F7FC] xl:inline-flex"
             >
               <Shield className="size-3.5" />
               Ops
@@ -99,7 +99,7 @@ export default function Header() {
             type="button"
             onClick={() => setProfileDrawerOpen(true)}
             aria-label="Open profile and account settings"
-            className="inline-flex items-center gap-2 rounded-md bg-white px-4 py-2 text-xs font-semibold text-black whitespace-nowrap shrink-0 transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-md bg-[#7C8CFF] px-4 py-2 text-xs font-semibold text-[#080B12] whitespace-nowrap shrink-0 transition-opacity hover:opacity-90"
           >
             <User className="size-3.5" />
             <span className="max-w-[110px] truncate">{displayLabel}</span>
@@ -110,7 +110,7 @@ export default function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={open}
-            className="flex size-9 items-center justify-center rounded-md border border-[rgba(255,255,255,0.14)] text-white transition-colors hover:bg-white/5 xl:hidden"
+            className="flex size-9 items-center justify-center rounded-md border border-[#263449] text-[#F4F7FC] transition-colors hover:bg-[#7C8CFF]/5 xl:hidden"
           >
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
@@ -132,7 +132,7 @@ export default function Header() {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-md px-3 py-2.5 text-base font-medium text-[#A0A0A0] transition-colors hover:bg-white/5 hover:text-white"
+                  className="rounded-md px-3 py-2.5 text-base font-medium text-[#A8B4C8] transition-colors hover:bg-[#7C8CFF]/5 hover:text-[#F4F7FC]"
                 >
                   {link.label}
                 </Link>
@@ -141,7 +141,7 @@ export default function Header() {
                 <Link
                   href="/admin"
                   onClick={() => setOpen(false)}
-                  className="rounded-md px-3 py-2.5 text-base font-semibold text-white hover:bg-white/5"
+                  className="rounded-md px-3 py-2.5 text-base font-semibold text-[#F4F7FC] hover:bg-[#7C8CFF]/5"
                 >
                   Operations Console
                 </Link>

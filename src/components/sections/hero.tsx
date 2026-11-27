@@ -101,10 +101,10 @@ export function Hero() {
       {/* Main editorial content stays in one predictable vertical flow. */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-6 pb-12 pt-28 sm:px-10 sm:pb-16 sm:pt-32 lg:pb-20">
         <div className="mb-10 flex flex-col gap-3">
-          <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#A0A0A0]">
+          <span className="font-mono text-xs uppercase tracking-[0.3em] text-[#A8B4C8]">
             ZENITH / Vol. 01
           </span>
-          <span className="font-mono text-xs tracking-[0.2em] text-[#6F6F6F]">
+          <span className="font-mono text-xs tracking-[0.2em] text-[#748198]">
             Learn. Create. Connect. Grow.
           </span>
         </div>
@@ -114,7 +114,7 @@ export function Hero() {
           onClick={() => setBrandModalOpen(true)}
           className="group mb-8 inline-flex items-center gap-3 text-left transition-opacity hover:opacity-80"
         >
-          <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[rgba(255,255,255,0.14)] bg-white">
+          <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#263449] bg-[#F4F7FC]">
             <Image
               src="/assets/aistudio/Zenith-logo1_5972ae20.png"
               alt="ZENITH Crest"
@@ -124,21 +124,21 @@ export function Hero() {
               referrerPolicy="no-referrer"
             />
           </span>
-          <span className="font-display text-3xl font-semibold tracking-[0.2em] text-white sm:text-4xl">
+          <span className="font-display text-3xl font-semibold tracking-[0.2em] text-[#F4F7FC] sm:text-4xl">
             ZENITH
           </span>
         </button>
 
         {/* Typewriter headline */}
         <div className="min-h-[8.2rem] sm:min-h-[9.5rem] lg:min-h-[7.2rem]">
-          <h1 className="max-w-[920px] font-display text-[clamp(2.4rem,8vw,3.4rem)] font-medium leading-[1.04] tracking-tight text-white sm:text-[clamp(3rem,6vw,4.5rem)] lg:text-[clamp(4rem,5.5vw,5.5rem)]">
+          <h1 className="max-w-[920px] font-display text-[clamp(2.4rem,8vw,3.4rem)] font-medium leading-[1.04] tracking-tight text-[#F4F7FC] sm:text-[clamp(3rem,6vw,4.5rem)] lg:text-[clamp(4rem,5.5vw,5.5rem)]">
             {typed}
-            <span className="ml-1 inline-block w-[3px] animate-pulse bg-white align-middle" style={{ height: "0.85em" }} />
+            <span className="ml-1 inline-block w-[3px] animate-pulse bg-[#7C8CFF] align-middle" style={{ height: "0.85em" }} />
           </h1>
         </div>
 
         {/* Introduction */}
-        <p className="mt-4 max-w-xl text-base leading-[1.6] text-[#A0A0A0] sm:mt-5 sm:text-lg">
+        <p className="mt-4 max-w-xl text-base leading-[1.6] text-[#A8B4C8] sm:mt-5 sm:text-lg">
           Structured learning, creative engineering craft, curated resources, and
           member-guided feedback organized in one calm, high-contrast workspace.
         </p>
@@ -147,7 +147,7 @@ export function Hero() {
         <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
           <Link
             href="/creator"
-            className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-black transition-transform duration-200 hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#7C8CFF] px-6 py-3 text-sm font-semibold text-[#080B12] transition-transform duration-200 hover:-translate-y-0.5"
           >
             Enter Creator Workspace
             <ArrowRight className="size-4" />
@@ -155,23 +155,23 @@ export function Hero() {
           <button
             type="button"
             onClick={() => setUpdatesModalOpen(true)}
-            className="inline-flex items-center gap-2 rounded-lg border border-[rgba(255,255,255,0.28)] px-5 py-3 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/5"
+            className="inline-flex items-center gap-2 rounded-lg border border-[#3A4C68] px-5 py-3 text-sm font-semibold text-[#F4F7FC] transition-colors hover:border-[#7C8CFF] hover:bg-[#7C8CFF]/5"
           >
             Release Updates
           </button>
         </div>
 
         {/* Real platform statistics */}
-        <div className="mt-9 grid grid-cols-2 gap-px sm:mt-10 overflow-hidden rounded-lg border border-[rgba(255,255,255,0.14)] sm:grid-cols-4">
+        <div className="mt-9 grid grid-cols-2 gap-px sm:mt-10 overflow-hidden rounded-lg border border-[#263449] bg-[#263449] sm:grid-cols-4">
           {STATS.map((stat) => (
             <div
               key={stat.label}
-              className="flex flex-col gap-1 bg-[#0a0a0a] px-5 py-4"
+              className="flex flex-col gap-1 bg-[#0D1320] px-5 py-4"
             >
-              <span className="font-display text-2xl font-semibold text-white sm:text-3xl">
+              <span className="font-display text-2xl font-semibold text-[#F4F7FC] sm:text-3xl">
                 {stat.value}
               </span>
-              <span className="font-mono text-xs uppercase tracking-wider text-[#6F6F6F]">
+              <span className="font-mono text-xs uppercase tracking-wider text-[#748198]">
                 {stat.label}
               </span>
             </div>
@@ -179,15 +179,15 @@ export function Hero() {
         </div>
 
         {/* Discipline index */}
-        <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-[rgba(255,255,255,0.14)] pt-5">
+        <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-[#263449] pt-5">
           {DISCIPLINE_CAPTIONS.map((item) => (
             <Link
               key={item.num}
               href={item.href}
-              className="group inline-flex items-baseline gap-2 text-sm text-[#A0A0A0] transition-colors hover:text-white"
+              className="group inline-flex items-baseline gap-2 text-sm text-[#A8B4C8] transition-colors hover:text-[#F4F7FC]"
             >
-              <span className="font-mono text-xs text-[#6F6F6F]">{item.num}</span>
-              <span className="underline decoration-[rgba(255,255,255,0.14)] underline-offset-4 group-hover:decoration-white">
+              <span className="font-mono text-xs text-[#748198]">{item.num}</span>
+              <span className="underline decoration-[#263449] underline-offset-4 group-hover:decoration-[#7C8CFF]">
                 {item.label}
               </span>
             </Link>
